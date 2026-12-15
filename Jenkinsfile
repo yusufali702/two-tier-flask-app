@@ -10,6 +10,13 @@ pipeline {
                     branch: "master"
             }
         }
+         stage("trivy file system check") {
+            steps {
+                sh "trivy fs . -o results.json"
+            }
+        }
+
+        
 
         stage("Build") {
             steps {
