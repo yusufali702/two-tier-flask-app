@@ -48,7 +48,7 @@ pipeline {
 
 post {
     success {
-        emailtext(
+        emailext(
             subject: "Build Successful",
             body: "good news: your build was sucessful",
             to: 'alikm4033@gmail.com'
@@ -56,7 +56,7 @@ post {
         
     }
     failure {
-        emailtext(
+        emailext(
             subject: "Build failed",
             body: "bad news: your build was failure",
             to: 'alikm4033@gmail.com'
