@@ -48,19 +48,22 @@ pipeline {
 
 post {
     success {
-        emailext(
+        script {
+        emailext from: "alikm4033@gmail.com",
             subject: "Build Successful",
             body: "good news: your build was sucessful",
-            to: 'alikm4033@gmail.com'
-        )
+            to: "alikm4033@gmail.com"
         
+        }
     }
     failure {
-        emailext(
-            subject: "Build failed",
-            body: "bad news: your build was failure",
-            to: 'alikm4033@gmail.com'
-            )
+              script {
+        emailext from: "alikm4033@gmail.com",
+            subject: "Build fail",
+            body: "bad good news: your build was fail",
+            to: "alikm4033@gmail.com"
+        
+        }
     }
 }   
 }
