@@ -45,4 +45,22 @@ pipeline {
             }
         }
     }
+
+post {
+    success {
+        emailtext(
+            subject: "Build Successful",
+            body: "good news: your build was sucessful",
+            to: 'alikm4033@gmail.com'
+        )
+        
+    }
+    failure {
+        emailtext(
+            subject: "Build failed",
+            body: "bad news: your build was failure",
+            to: 'alikm4033@gmail.com'
+            )
+    }
+}   
 }
